@@ -775,10 +775,10 @@ class LocalNLPParser:
     def __init__(self):
         """Initialize the parser."""
         self.priority_patterns = {
-            r"\bp1\b|!!1|!!!|\burgent\b": 1,
-            r"\bp2\b|!!2|\bhigh\b": 2,
-            r"\bp3\b|!!3|\bmedium\b": 3,
-            r"\bp4\b|!!4|\blow\b": 4,
+            r"\bp1\b|!!1|!!!": 1,
+            r"\bp2\b|!!2": 2,
+            r"\bp3\b|!!3": 3,
+            r"\bp4\b|!!4": 4,
         }
 
     def parse(self, text: str) -> dict[str, Any]:

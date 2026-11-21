@@ -66,32 +66,19 @@ class TestPriorityParsing:
         result = parse_natural_language("Deploy !!! immediately")
         assert result["priority"] == 1
 
-    def test_high_keyword(self):
-        result = parse_natural_language("Fix login high priority")
-        assert result["priority"] == 2
-
     def test_no_priority(self):
         result = parse_natural_language("Write unit tests")
         assert result["priority"] is None
-
-    def test_priority_words_require_word_boundaries(self):
-        # Regression: "low" inside "sunflowers" / "high" inside "highlight" must NOT
-        # match as a priority (they lacked \b before).
-        r1 = parse_natural_language("water the sunflowers")
-        assert r1["priority"] is None
-        assert r1["content"] == "water the sunflowers"
-        r2 = parse_natural_language("highlight the bug")
-        assert r2["priority"] is None
-        assert r2["content"] == "highlight the bug"
-        assert parse_natural_language("keep it low")["priority"] == 4
 
     def test_priority_removed_from_content(self):
         result = parse_natural_language("Fix bug p1")
         assert "p1" not in result["content"]
 
-    def test_urgent_keyword(self):
-        result = parse_natural_language("Fix bug urgent")
-        assert result["priority"] == 1
+    def test_priority_words_are_plain_title_text(self):
+        for word in ("urgent", "high", "medium", "low"):
+            result = parse_natural_language(f"Fix bug {word}")
+            assert result["priority"] is None
+            assert result["content"] == f"Fix bug {word}"
 
 
 # ---------------------------------------------------------------------------
