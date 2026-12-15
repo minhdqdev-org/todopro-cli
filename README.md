@@ -1,8 +1,10 @@
 ---
-updated_at: 2026-10-14T00:25:17+07:00
+updated_at: 2026-12-15T11:02:30+07:00
 ---
 
 # TodoPro CLI
+
+> Docs: [todopro-cli in the minhdqdev-org wiki](https://docs.internal.minhdq.dev/s/PRJ/p/todopro-cli-IgECvcmb5O), moved there from `docs/` on 2026-12-15.
 
 > A professional CLI-first task management system with an offline-first architecture.
 
@@ -138,9 +140,9 @@ todopro complete <task-id>
 
 ### 📚 Learn More
 
-**→ [Getting Started Guide](./docs/GETTING_STARTED.md)** - Complete tutorial  
-**→ [FAQ](./docs/FAQ.md)** - Common questions  
-**→ [Troubleshooting](./docs/TROUBLESHOOTING.md)** - Fix issues
+**→ [Getting Started Guide](https://docs.internal.minhdq.dev/s/PRJ/p/getting-started-with-todopro-cli-fhqXk3f5p6)** - Complete tutorial  
+**→ [FAQ](https://docs.internal.minhdq.dev/s/PRJ/p/todopro-cli---frequently-asked-questions-faq-29H5kYJTO1)** - Common questions  
+**→ [Troubleshooting](https://docs.internal.minhdq.dev/s/PRJ/p/todopro-cli---troubleshooting-guide-gZKb2XZhA8)** - Fix issues
 
 ### ☁️ Optional: Cloud Sync
 
@@ -382,9 +384,9 @@ echo $?                               # exit code (0 = success)
 
 ### 📖 User Guides
 
-- **[Getting Started](./docs/GETTING_STARTED.md)** - Complete walkthrough for new users
-- **[FAQ](./docs/FAQ.md)** - Frequently asked questions
-- **[Troubleshooting](./docs/TROUBLESHOOTING.md)** - Common issues and solutions
+- **[Getting Started](https://docs.internal.minhdq.dev/s/PRJ/p/getting-started-with-todopro-cli-fhqXk3f5p6)** - Complete walkthrough for new users
+- **[FAQ](https://docs.internal.minhdq.dev/s/PRJ/p/todopro-cli---frequently-asked-questions-faq-29H5kYJTO1)** - Frequently asked questions
+- **[Troubleshooting](https://docs.internal.minhdq.dev/s/PRJ/p/todopro-cli---troubleshooting-guide-gZKb2XZhA8)** - Common issues and solutions
 
 ### 🔧 Reference
 

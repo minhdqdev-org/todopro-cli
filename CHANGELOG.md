@@ -144,9 +144,9 @@ This release focuses on core task management with offline-first architecture and
 - `todopro version` - Show version
 
 **Documentation:**
-- 📖 [Getting Started Guide](./docs/GETTING_STARTED.md)
-- 📖 [FAQ](./docs/FAQ.md)
-- 📖 [Troubleshooting](./docs/TROUBLESHOOTING.md)
+- 📖 [Getting Started Guide](https://docs.internal.minhdq.dev/s/PRJ/p/getting-started-with-todopro-cli-fhqXk3f5p6)
+- 📖 [FAQ](https://docs.internal.minhdq.dev/s/PRJ/p/todopro-cli---frequently-asked-questions-faq-29H5kYJTO1)
+- 📖 [Troubleshooting](https://docs.internal.minhdq.dev/s/PRJ/p/todopro-cli---troubleshooting-guide-gZKb2XZhA8)
 - 📖 [MVP1 Product Spec](../docs/MVP1.md)
 
 ### 🔒 Security
@@ -241,7 +241,7 @@ todopro encryption setup  # Save 24-word recovery phrase!
 todopro sync push
 ```
 
-**First-time users:** See [docs/GETTING_STARTED.md](./docs/GETTING_STARTED.md)
+**First-time users:** See [docs/GETTING_STARTED.md](https://docs.internal.minhdq.dev/s/PRJ/p/getting-started-with-todopro-cli-fhqXk3f5p6)
 
 ### 🙏 Credits
 
