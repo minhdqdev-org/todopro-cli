@@ -1,5 +1,7 @@
 """Auto-Pomodoro cycling system."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Literal
@@ -104,6 +106,6 @@ class CycleState:
         }
 
     @classmethod
-    def from_dict(cls, data: dict) -> "CycleState":
+    def from_dict(cls, data: dict) -> CycleState:
         """Create from dictionary."""
         return cls(**data)

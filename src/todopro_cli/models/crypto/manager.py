@@ -1,5 +1,7 @@
 """High-level encryption manager for TodoPro."""
 
+from __future__ import annotations
+
 from .cipher import EncryptedData, decrypt, encrypt
 from .keys import MasterKey
 from .mnemonic import RecoveryPhrase
@@ -13,25 +15,25 @@ class EncryptionManager:
         self.master_key = master_key
 
     @classmethod
-    def generate(cls) -> "EncryptionManager":
+    def generate(cls) -> EncryptionManager:
         """Create new manager with random master key."""
         master_key = MasterKey.generate()
         return cls(master_key)
 
     @classmethod
-    def from_master_key(cls, master_key: MasterKey) -> "EncryptionManager":
+    def from_master_key(cls, master_key: MasterKey) -> EncryptionManager:
         """Create manager from existing master key."""
         return cls(master_key)
 
     @classmethod
-    def from_recovery_phrase(cls, phrase_str: str) -> "EncryptionManager":
+    def from_recovery_phrase(cls, phrase_str: str) -> EncryptionManager:
         """Restore manager from recovery phrase."""
         recovery_phrase = RecoveryPhrase.from_words(phrase_str)
         master_key = recovery_phrase.to_master_key()
         return cls(master_key)
 
     @classmethod
-    def from_base64_key(cls, key_b64: str) -> "EncryptionManager":
+    def from_base64_key(cls, key_b64: str) -> EncryptionManager:
         """Create manager from base64-encoded master key."""
         master_key = MasterKey.from_base64(key_b64)
         return cls(master_key)

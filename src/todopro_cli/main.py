@@ -1,5 +1,7 @@
 """Main entry point for TodoPro CLI."""
 
+from __future__ import annotations
+
 import typer
 
 # ── Resource command groups ───────────────────────────────────────────────────
@@ -14,6 +16,7 @@ from .commands.complete_command import app as complete_command_app
 from .commands.config_command import app as config_app
 from .commands.context import app as context_app
 from .commands.data_command import app as data_app
+from .commands.dictate_command import app as dictate_app
 from .commands.edit_command import app as edit_command_app
 from .commands.encryption_command import app as encryption_app
 from .commands.focus import app as focus_app
@@ -23,7 +26,6 @@ from .commands.hub_command import app as hub_app
 from .commands.import_command import app as import_app
 from .commands.labels import app as labels_app
 from .commands.projects import app as projects_app
-from .commands.dictate_command import app as dictate_app
 from .commands.reopen_command import app as reopen_app
 from .commands.reschedule_command import app as reschedule_command_app
 from .commands.scratchpad_command import app as scratchpad_app

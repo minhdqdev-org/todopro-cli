@@ -1,5 +1,7 @@
 """Master key generation and management."""
 
+from __future__ import annotations
+
 import base64
 import hashlib
 import os
@@ -27,12 +29,12 @@ class MasterKey:
             raise ValueError(f"Key must be {KEY_SIZE} bytes, got {len(self.key_bytes)}")
 
     @classmethod
-    def generate(cls) -> "MasterKey":
+    def generate(cls) -> MasterKey:
         """Generate a new random master key."""
         return cls(key_bytes=os.urandom(KEY_SIZE))
 
     @classmethod
-    def from_password(cls, password: str, salt: bytes) -> "MasterKey":
+    def from_password(cls, password: str, salt: bytes) -> MasterKey:
         """Derive master key from password using PBKDF2."""
         try:
             if len(salt) < SALT_SIZE:
@@ -52,12 +54,12 @@ class MasterKey:
             raise KeyDerivationError(f"Key derivation failed: {str(e)}") from e
 
     @classmethod
-    def from_bytes(cls, key_bytes: bytes) -> "MasterKey":
+    def from_bytes(cls, key_bytes: bytes) -> MasterKey:
         """Create master key from raw bytes."""
         return cls(key_bytes=key_bytes)
 
     @classmethod
-    def from_base64(cls, key_b64: str) -> "MasterKey":
+    def from_base64(cls, key_b64: str) -> MasterKey:
         """Create master key from base64-encoded string."""
         key_bytes = base64.b64decode(key_b64)
         return cls(key_bytes=key_bytes)
