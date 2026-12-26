@@ -1,5 +1,7 @@
 """Textual TUI for displaying tasks in a kanban board view."""
 
+from __future__ import annotations
+
 import asyncio
 import contextlib
 from datetime import datetime
@@ -35,7 +37,7 @@ class TaskViewModel:
         content: str,
         due_date: str | None = None,
         display_order: int = 0,
-        section: "SectionViewModel | None" = None,
+        section: SectionViewModel | None = None,
         is_completed: bool = False,
     ):
         self.id = id
@@ -45,7 +47,7 @@ class TaskViewModel:
         self.section = section
         self.is_completed = is_completed
 
-    def get_section(self) -> "SectionViewModel":
+    def get_section(self) -> SectionViewModel:
         assert self.section is not None
         return self.section
 
@@ -91,7 +93,7 @@ class TaskCheckbox(Static):
 class TaskCardContainer(Vertical):
     """A container for task cards."""
 
-    app: "BoardViewApp"
+    app: BoardViewApp
 
     def __init__(self, task: TaskViewModel):
         super().__init__()
@@ -122,7 +124,7 @@ class TaskCard(Horizontal):
 class AddTaskButton(Button):
     """A button to add a new task."""
 
-    app: "BoardViewApp"
+    app: BoardViewApp
 
     def __init__(self, section: SectionViewModel):
         super().__init__(label="+ Add Task", classes="add-task-button")
@@ -137,7 +139,7 @@ class AddTaskButton(Button):
 class SectionTitle(Container):
     """A widget to display the section title."""
 
-    app: "BoardViewApp"
+    app: BoardViewApp
 
     def __init__(self, model: SectionViewModel, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -208,7 +210,7 @@ class SectionTitle(Container):
 class Section(Vertical):
     """A section to group related tasks."""
 
-    app: "BoardViewApp"
+    app: BoardViewApp
 
     def __init__(self, model: SectionViewModel):
         super().__init__()
@@ -222,7 +224,7 @@ class Section(Vertical):
         display_list.append(AddTaskButton(self.model))
         yield VerticalScroll(*display_list, classes="section-tasks")
 
-    def get_right_separator(self) -> "SectionSeparator | None":
+    def get_right_separator(self) -> SectionSeparator | None:
         """Get the right separator of this section, if any."""
         for sep in self.app.query(SectionSeparator):
             if sep.left_section is not None and sep.left_section.id == self.model.id:
@@ -245,7 +247,7 @@ class SectionSeparator(Rule):
 class Body(HorizontalScroll):
     """The main body of the app."""
 
-    app: "BoardViewApp"
+    app: BoardViewApp
 
     def compose(self) -> ComposeResult:
         sections = list(self.app.section_component_map.values())

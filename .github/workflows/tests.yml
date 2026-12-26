@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+    branches: [develop, main, "rc/**"]
+  pull_request:
+    branches: [develop, main]
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PY_IMAGE: harbor.internal.minhdq.dev/docker-hub/library/python:3.14-slim-bookworm
+
+jobs:
+  test:
+    name: ruff + pytest
+    runs-on: [self-hosted, minhdqdev-org, manual]
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Log in to Harbor
+        run: echo "$HARBOR_PASSWORD" | docker login harbor.internal.minhdq.dev --username "$HARBOR_USERNAME" --password-stdin
+
+      - name: Lint and test
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/w" -w /w \
+            -e UV_PROJECT_ENVIRONMENT=/opt/venv -e PYTHONDONTWRITEBYTECODE=1 \
+            "$PY_IMAGE" bash -euo pipefail -c '
+              pip install --quiet uv==0.9.28
+              uv sync --frozen --all-extras
+              uv run ruff check src
+              uv run pytest -q -p no:cacheprovider -n 4
+            '

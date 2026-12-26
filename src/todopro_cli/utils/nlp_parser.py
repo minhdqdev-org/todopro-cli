@@ -567,7 +567,7 @@ _CONTEXT_WEEKDAY_RE = re.compile(
 )
 
 
-def _weekday_has_context(m: "re.Match[str]") -> bool:
+def _weekday_has_context(m: re.Match[str]) -> bool:
     # `\s*$` can match the empty string, so distinguish "matched empty" (not None)
     # from "did not participate" (None).
     return m.group("cue") is not None or m.group("after") is not None
@@ -579,7 +579,7 @@ def _expand_free_text_abbreviations(text: str) -> str:
     for pattern, full in _RELATIVE_ABBREVIATIONS:
         text = re.sub(pattern, full, text, flags=re.IGNORECASE)
 
-    def _repl(m: "re.Match[str]") -> str:
+    def _repl(m: re.Match[str]) -> str:
         if not _weekday_has_context(m):
             return m.group(0)
         full = _WEEKDAY_ABBR_TO_FULL[m.group("wd").lower()]
@@ -1364,7 +1364,7 @@ class LocalNLPParser:
         # text so later removals don't shift the "trailing" context (e.g. "review thu
         # tomorrow" must keep "thu"). Only the weekday token is removed; cue/time are
         # preserved and handled by the patterns below.
-        def _strip_wd(m: "re.Match[str]") -> str:
+        def _strip_wd(m: re.Match[str]) -> str:
             if not _weekday_has_context(m):
                 return m.group(0)
             return (m.group("cue") or "") + " " + (m.group("after") or "")

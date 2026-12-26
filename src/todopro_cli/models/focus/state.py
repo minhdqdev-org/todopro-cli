@@ -1,5 +1,7 @@
 """Session state management with persistent storage."""
 
+from __future__ import annotations
+
 import json
 import uuid
 from dataclasses import asdict, dataclass
@@ -84,7 +86,7 @@ class SessionState:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, data: dict) -> "SessionState":
+    def from_dict(cls, data: dict) -> SessionState:
         """Create from dictionary."""
         return cls(**data)
 
